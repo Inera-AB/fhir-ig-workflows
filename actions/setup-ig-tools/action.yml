@@ -48,6 +48,14 @@ runs:
         key: fhir-packages-${{ hashFiles(format('{0}/sushi-config.yaml', inputs.working-directory)) }}
         restore-keys: fhir-packages-
 
+    # Inera's own packages are not on packages.fhir.org yet. Fetched on every
+    # run, after the cache, so an IG always builds against the dependency's
+    # current release or CI build.
+    - name: Install Inera dependencies
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: python3 "${{ github.action_path }}/../inera-dependencies/install.py" sushi-config.yaml
+
     # Downloaded on every run rather than cached, so every build uses the
     # same publisher and a stale cached copy never builds a release.
     #
