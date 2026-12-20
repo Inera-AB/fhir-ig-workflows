@@ -1,0 +1,18 @@
+name: Install Inera dependencies
+description: >-
+  Puts the Inera packages listed under dependencies in sushi-config.yaml into
+  the local FHIR package cache, from fhir.inera.se or from the dependency's
+  CI build, since they are not on packages.fhir.org yet.
+
+inputs:
+  working-directory:
+    description: The IG's root folder (where sushi-config.yaml is).
+    default: .
+
+runs:
+  using: composite
+  steps:
+    - name: Install Inera dependencies
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: python3 "${{ github.action_path }}/install.py" sushi-config.yaml

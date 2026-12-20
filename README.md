@@ -14,11 +14,12 @@ An IG repo keeps only short caller workflows that point here. Fixes and improvem
 | `pr-qa.yml` | Builds the IG of a pull request and posts the QA summary as a comment | `contents: read`, `pull-requests: write` |
 | `cleanup.yml` | Removes a deleted branch's build directory from `gh-pages` | `contents: write` |
 
-They use four composite actions from this repo:
+They use five composite actions from this repo:
 
 - `actions/setup-ig-tools`: Node.js and SUSHI, Java, Ruby and Jekyll, the FHIR package cache and the IG Publisher
 - `actions/qa-comment`: the QA comment on pull requests
 - `actions/history-assets`: copies the history template's styles and scripts into an IG folder in the web root, which the publisher only does on a first publication
+- `actions/inera-dependencies`: puts the Inera packages an IG depends on (package ids starting with `inera.`) into the FHIR package cache, from the release on fhir.inera.se or else from the dependency's CI build, since Inera's packages are not on packages.fhir.org yet. Used by `setup-ig-tools` and `validate.yml`
 - `actions/package-feed-exclude`: removes an IG's packages from the web root's package feed (used by `release.yml` with `package-feed: false`)
 
 ## Using them from an IG repo

@@ -33,6 +33,8 @@ jobs:
           key: fhir-packages-${{ hashFiles('sushi-config.yaml') }}
           restore-keys: fhir-packages-
 
+      - uses: Inera-AB/fhir-ig-workflows/actions/inera-dependencies@v1
+
       - name: Run SUSHI
         run: sushi .
 
